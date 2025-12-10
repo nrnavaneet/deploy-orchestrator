@@ -1,0 +1,35 @@
+orchestrator:
+  defaultEnvironment: staging
+  parallelDeployments: false
+  maxConcurrentDeployments: 2
+  deploymentTimeout: 300000  # 5 minutes in milliseconds
+
+providers:
+  - name: aws-primary
+    type: aws
+    credentials:
+      apiKey: ${AWS_API_KEY}
+      region: us-east-1
+    regions:
+      - us-east-1
+      - us-west-2
+  - name: azure-backup
+    type: azure
+    credentials:
+      subscriptionId: ${AZURE_SUBSCRIPTION_ID}
+      tenantId: ${AZURE_TENANT_ID}
+    regions:
+      - eastus
+      - westus2
+
+validation:
+  enabled: true
+  healthCheckTimeout: 60000  # 60 seconds
+  requiredChecks:
+    - endpoint
+    - service
+
+storage:
+  type: file
+  path: ./data
+
